@@ -1,72 +1,74 @@
 # GTA V Cheat Helper
 
-Небольшое приложение для Windows, которое помогает вводить текстовые читы в одиночной игре Grand Theft Auto V. Программа показывает список читов поверх окна игры и набирает выбранный код клавиатурой. Она не нажимает Enter — применение чита остаётся за игроком.
+A small Windows application that makes it easier to enter text cheats in Grand Theft Auto V single-player. It displays a cheat panel over the game and types the selected code one character at a time. It never presses Enter, so you stay in control of applying the cheat.
 
-## Требования
+## Requirements
 
-- Windows 10 или новее.
-- Python 3.10 или новее.
-- GTA V запущена в оконном или безрамочном режиме.
+- Windows 10 or later.
+- Python 3.10 or later.
+- GTA V running in windowed or borderless mode.
 
-## Установка и запуск
+## Installation and launch
 
-Откройте PowerShell в папке проекта и выполните:
+Open PowerShell in the project folder and run:
 
 ```powershell
 py -m pip install -r requirements.txt
 py app.py
 ```
 
-Приложение свернётся в системный трей и будет ждать GTA V. Нажмите правой кнопкой мыши по значку, чтобы открыть настройки или завершить приложение.
+The app will minimize to the system tray and wait for GTA V. Right-click its tray icon to open Settings or exit the app.
 
-Файлы `icon.png` и `icon.ico` должны лежать рядом с `app.py` (или рядом с `.exe` в собранной версии). PNG используется для значка в трее, ICO — для окна настроек и может быть указан как значок при сборке `.exe`.
+Keep `icon.png` and `icon.ico` next to `app.py` (or next to the `.exe` in a packaged build). The PNG is used for the tray icon; the ICO is used for the settings window and can be supplied as the Windows executable icon when building the `.exe`.
 
-## Использование
+## Usage
 
-1. Запустите GTA V и откройте игровое поле ввода читов клавишей `~`.
-2. Панель появится поверх игры. Нажмите кнопку с нужным читом: код будет введён в игру по символам.
-3. Нажмите Enter в игре самостоятельно, чтобы применить чит. До этого можно редактировать введённый код.
-4. Закройте игровое поле клавишей Enter или Esc. Панель скроется вместе с ним. Повторное нажатие `~` переключает панель.
+1. Start GTA V and open the in-game cheat input field with `~`.
+2. The panel appears over the game. Click a cheat button to type its code into the game, one character at a time.
+3. Press Enter in the game yourself to apply the cheat. Until then, you can edit the entered code.
+4. Press Enter or Esc to close the game's input field. The panel will hide as well. Pressing `~` again toggles the panel.
 
-Панель скрывается при переключении в другое окно и возвращается при возвращении в игру, если поле ввода считается открытым. Горячие клавиши и состояние поля проверяйте в оконном или безрамочном режиме: совместимость может зависеть от настроек игры и системы.
+The panel hides when you switch to another window and returns when you switch back to the game, as long as the input field is still considered open. Hotkey and input-field behavior may depend on game and system settings, so use windowed or borderless mode.
 
-## Список читов
+## Cheat list
 
-Читы хранятся в `cheats.csv` рядом с `app.py`. Используйте CSV с заголовками в указанном порядке:
+Cheats are stored in `cheats.csv` next to `app.py`. Use the following CSV headers in this exact order:
 
 ```csv
 Name,text cheat,phonenumber
 ```
 
-- `Name` — описание, отображаемое под кодом на кнопке.
-- `text cheat` — текст, который приложение набирает в игре.
-- `phonenumber` — справочное поле, сейчас не используется.
+- `Name` — the description shown below the code on each button.
+- `text cheat` — the text the app types into the game.
+- `phonenumber` — a reference field that is not currently used.
 
-Порядок кнопок совпадает с порядком строк файла. Пустой код не отображается. CSV можно редактировать вручную или во вкладке **«Читы»** окна настроек. При сохранении из приложения изменения сразу появляются на панели и записываются в файл.
+Buttons follow the row order in the file. Rows with an empty code are not shown. You can edit the CSV manually or use the **Cheats** tab in the settings window. Saving changes in the app updates the panel immediately and writes them to the file.
 
-## Настройки
+## Settings
 
-Откройте настройки через контекстное меню значка в трее. Вкладка **«Настройки»** позволяет изменить параметры и применить их кнопкой **«Сохранить»**. Они записываются в `config.json` рядом с `app.py` и применяются сразу.
+Open Settings from the tray icon's context menu. The **Settings** tab lets you change the app options, choose Russian or English, and apply the changes with **Save**. Settings are written to `config.json` next to `app.py` and take effect immediately.
 
-Вкладка **«Читы»** позволяет добавлять и удалять строки CSV, а также редактировать значения двойным щелчком по ячейке. Кнопка **«Сохранить»** записывает таблицу в `cheats.csv`. Во вкладке **«О авторе»** доступны ссылки на GitHub автора и Telegram для поддержки звёздами.
+The **Cheats** tab lets you add and delete CSV rows, and edit cell values by double-clicking them. **Save** writes the table to `cheats.csv`. The **About** tab contains links to the author's GitHub and Telegram, where you can support the author with Telegram Stars.
 
-Файл `config.json` имеет такой вид:
+The `config.json` file looks like this:
 
 ```json
 {
   "game_window_title": "Grand Theft Auto V",
   "window_width_ratio": 0.6,
   "window_height_ratio": 0.45,
-  "opacity": 0.85
+  "opacity": 0.85,
+  "language": "ru"
 }
 ```
 
-- `game_window_title` — часть заголовка окна игры для поиска.
-- `window_width_ratio` и `window_height_ratio` — доли ширины и высоты игрового окна.
-- `opacity` — непрозрачность панели от `0.1` до `1`.
+- `game_window_title` — part of the game window title used to find it.
+- `window_width_ratio` and `window_height_ratio` — fractions of the game window's width and height.
+- `opacity` — panel opacity from `0.1` to `1`.
+- `language` — interface language: `ru` (Russian, the default) or `en` (English).
 
-Если файл отсутствует, приложение создаст его со значениями по умолчанию. Некорректные отдельные значения заменяются значениями по умолчанию при загрузке.
+If the config file is missing, the app creates it with default values. Invalid individual settings are replaced with their defaults when loaded.
 
-## Лицензия
+## License
 
-Проект распространяется по лицензии MIT. Полный текст находится в файле [LICENSE](LICENSE).
+This project is distributed under the MIT License. See [LICENSE](LICENSE) for the full text.

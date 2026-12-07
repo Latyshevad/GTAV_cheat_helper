@@ -23,8 +23,88 @@ DEFAULT_CONFIG = {
     "window_width_ratio": 0.60,
     "window_height_ratio": 0.45,
     "opacity": 0.85,
+    "language": "ru",
 }
 HEADERS = ["Name", "text cheat", "phonenumber"]
+LANGUAGE_OPTIONS = {"Русский": "ru", "English": "en"}
+TEXTS = {
+    "ru": {
+        "app_title": "GTA V Cheat Helper",
+        "tray_settings": "Настройки", "tray_exit": "Выйти",
+        "panel_title": "GTA V  /  ЧИТЫ", "panel_hide_hint": "НАЖМИТЕ ~ ДЛЯ СКРЫТИЯ",
+        "settings_title": "GTA V Cheat Helper — Настройки",
+        "tab_settings": "Настройки", "tab_cheats": "Читы", "tab_about": "О авторе",
+        "about_heading": "Привет! Меня зовут Андрей.",
+        "about_text": "В свободное время я создаю удобные приложения, которые делают повседневные задачи проще.\n\nБуду рад вашей поддержке! Подписывайтесь на мой GitHub, а если приложение вам понравилось — можете поддержать меня звёздами в Telegram. Спасибо!",
+        "github_button": "Мой GitHub", "telegram_button": "Поддержать звёздами",
+        "label_game_title": "Заголовок окна GTA V",
+        "label_width": "Ширина панели (доля от окна, 0.05–1)",
+        "label_height": "Высота панели (доля от окна, 0.05–1)",
+        "label_opacity": "Непрозрачность (0.1–1)", "label_language": "Язык приложения",
+        "save": "Сохранить", "cheat_name": "Описание", "cheat_text": "Текст чита",
+        "phone_number": "Телефон", "add": "Добавить", "delete": "Удалить",
+        "error_title": "Ошибка", "empty_game_title": "Укажите заголовок окна GTA V.",
+        "invalid_settings": "Размеры должны быть от 0.05 до 1, непрозрачность — от 0.1 до 1.",
+        "save_error_title": "Ошибка сохранения",
+    },
+    "en": {
+        "app_title": "GTA V Cheat Helper",
+        "tray_settings": "Settings", "tray_exit": "Exit",
+        "panel_title": "GTA V  /  CHEATS", "panel_hide_hint": "PRESS ~ TO HIDE",
+        "settings_title": "GTA V Cheat Helper — Settings",
+        "tab_settings": "Settings", "tab_cheats": "Cheats", "tab_about": "About",
+        "about_heading": "Hi! I'm Andrey.",
+        "about_text": "In my free time, I create handy apps that make everyday tasks a little easier.\n\nI'd love your support! Follow me on GitHub, and if you enjoy this app, you can support me with Telegram Stars. Thank you!",
+        "github_button": "My GitHub", "telegram_button": "Support with Telegram Stars",
+        "label_game_title": "GTA V window title",
+        "label_width": "Panel width (window ratio, 0.05–1)",
+        "label_height": "Panel height (window ratio, 0.05–1)",
+        "label_opacity": "Opacity (0.1–1)", "label_language": "Application language",
+        "save": "Save", "cheat_name": "Name", "cheat_text": "Cheat text",
+        "phone_number": "Phone number", "add": "Add", "delete": "Delete",
+        "error_title": "Error", "empty_game_title": "Enter the GTA V window title.",
+        "invalid_settings": "Panel dimensions must be from 0.05 to 1, and opacity from 0.1 to 1.",
+        "save_error_title": "Save error",
+    },
+}
+CHEAT_NAMES_EN = {
+    "Бессмертие (5 минут)": "Invincibility (5 minutes)",
+    "Максимум здоровья и брони": "Max Health and Armor",
+    "Повысить уровень розыска на 1 звезду": "Raise Wanted Level by 1 Star",
+    "Понизить уровень розыска на 1 звезду": "Lower Wanted Level by 1 Star",
+    "Взрывная атака в ближнем бою": "Explosive Melee",
+    "Пьяный режим": "Drunk Mode",
+    "Быстрый бег": "Fast Run",
+    "Быстрое плавание": "Fast Swim",
+    "Суперпрыжок": "Super Jump",
+    "Восстановить шкалу спецспособностей": "Recharge Special Ability",
+    "Падение с неба": "Skyfall",
+    "Прицеливание в замедленном времени": "Slow Motion Aim",
+    "Взрыв в небе и чёрный смартфон": "Explosive Phone",
+    "Зажигательные патроны": "Flaming Bullets",
+    "Взрывные патроны": "Explosive Bullets",
+    "Оружие": "Weapons",
+    "Лимузин": "Limousine",
+    "Спорткар Comet": "Comet Sports Car",
+    "Спорткар Rapid GT": "Rapid GT Sports Car",
+    "Гольф-кар Caddy": "Caddy Golf Cart",
+    "Парашют": "Parachute",
+    "Спортивный мотоцикл PCJ600": "PCJ-600 Motorcycle",
+    "Кроссовый мотоцикл": "Dirt Bike",
+    "Велосипед BMX": "BMX Bike",
+    "Самолёт Duster": "Duster Plane",
+    "Самолёт Stunt Plane": "Stunt Plane",
+    "Вертолёт Buzzard": "Buzzard Helicopter",
+    "Мусоровоз Trashmaster": "Trashmaster Garbage Truck",
+    "Бронированный автомобиль Duke O’Death": "Duke O'Death",
+    "Субмарина Kraken": "Kraken Submarine",
+    "Гидроплан Dodo": "Dodo Seaplane",
+    "Автомобиль Go Go Monkey Blista": "Go Go Monkey Blista",
+    "Смена погоды": "Change Weather",
+    "Лунная гравитация": "Moon Gravity",
+    "Скользящие машины": "Slippery Cars",
+}
+CHEAT_NAMES_RU = {english: russian for russian, english in CHEAT_NAMES_EN.items()}
 
 user32 = ctypes.windll.user32 if sys.platform == "win32" else None
 VK_OEM_3, VK_RETURN, VK_ESCAPE = 0xC0, 0x0D, 0x1B
@@ -70,6 +150,9 @@ def load_config():
     value = raw.get("opacity")
     if isinstance(value, (int, float)) and 0.1 <= value <= 1:
         result["opacity"] = float(value)
+    language = raw.get("language")
+    if isinstance(language, str) and language.lower() in TEXTS:
+        result["language"] = language.lower()
     return result
 
 
@@ -142,7 +225,7 @@ class CheatHelper:
         self.settings_window = None
         self.root = tk.Tk()
         self.root.withdraw()
-        self.root.title("GTA V Cheat Helper")
+        self.root.title(self._t("app_title"))
         self.root.configure(bg="#111813")
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", True)
@@ -154,23 +237,43 @@ class CheatHelper:
         self.tray = pystray.Icon(
             "gta-v-cheat-helper",
             self._make_icon(),
-            "GTA V Cheat Helper",
-            menu=pystray.Menu(
-                pystray.MenuItem("Настройки", self._settings_from_tray),
-                pystray.Menu.SEPARATOR,
-                pystray.MenuItem("Выйти", self._exit_from_tray),
-            ),
+            self._t("app_title"),
+            menu=self._make_tray_menu(),
         )
         threading.Thread(target=self.tray.run, daemon=True).start()
         self.root.after(70, self._tick)
+
+    def _t(self, key):
+        return TEXTS[self.config["language"]][key]
+
+    def _make_tray_menu(self):
+        return pystray.Menu(
+            pystray.MenuItem(self._t("tray_settings"), self._settings_from_tray),
+            pystray.Menu.SEPARATOR,
+            pystray.MenuItem(self._t("tray_exit"), self._exit_from_tray),
+        )
+
+    def _apply_language(self):
+        self.root.title(self._t("app_title"))
+        self.panel_title_label.configure(text=self._t("panel_title"))
+        self.panel_hint_label.configure(text=self._t("panel_hide_hint"))
+        self._populate_cheat_buttons()
+        if hasattr(self, "tray"):
+            self.tray.title = self._t("app_title")
+            self.tray.menu = self._make_tray_menu()
+            self.tray.update_menu()
+        if self.settings_window and self.settings_window.winfo_exists():
+            self._populate_settings_window(self.settings_window)
 
     def _build_panel(self):
         outer = tk.Frame(self.root, bg="#111813", highlightbackground="#64d968", highlightthickness=2)
         outer.pack(fill="both", expand=True)
         header = tk.Frame(outer, bg="#17241a")
         header.pack(fill="x")
-        tk.Label(header, text="GTA V  /  CHEATS", fg="#8bea70", bg="#17241a", font=("Segoe UI", 11, "bold"), padx=12, pady=8).pack(side="left")
-        tk.Label(header, text="НАЖМИТЕ ~ ДЛЯ СКРЫТИЯ", fg="#879489", bg="#17241a", font=("Segoe UI", 8), padx=10).pack(side="right")
+        self.panel_title_label = tk.Label(header, text=self._t("panel_title"), fg="#8bea70", bg="#17241a", font=("Segoe UI", 11, "bold"), padx=12, pady=8)
+        self.panel_title_label.pack(side="left")
+        self.panel_hint_label = tk.Label(header, text=self._t("panel_hide_hint"), fg="#879489", bg="#17241a", font=("Segoe UI", 8), padx=10)
+        self.panel_hint_label.pack(side="right")
         body = tk.Frame(outer, bg="#111813")
         body.pack(fill="both", expand=True, padx=8, pady=8)
         canvas = tk.Canvas(body, bg="#111813", highlightthickness=0, borderwidth=0)
@@ -195,7 +298,8 @@ class CheatHelper:
         for child in self.cheat_grid.winfo_children():
             child.destroy()
         for index, (name, code) in enumerate(self.cheats):
-            button = tk.Button(self.cheat_grid, text=f"{code}\n{name}", command=lambda value=code: self._type_code(value),
+            display_name = CHEAT_NAMES_EN.get(name, name) if self.config["language"] == "en" else name
+            button = tk.Button(self.cheat_grid, text=f"{code}\n{display_name}", command=lambda value=code: self._type_code(value),
                                bg="#1d2c20", fg="#dbf2d4", activebackground="#365a3b", activeforeground="white",
                                relief="flat", font=("Segoe UI", 10, "bold"), padx=8, pady=8, cursor="hand2",
                                justify="center")
@@ -212,7 +316,7 @@ class CheatHelper:
 
         window = tk.Toplevel(self.root)
         self.settings_window = window
-        window.title("GTA V Cheat Helper — Настройки")
+        window.title(self._t("settings_title"))
         window.geometry("720x500")
         window.minsize(620, 420)
         window.configure(bg="#111813")
@@ -221,6 +325,13 @@ class CheatHelper:
         except tk.TclError:
             pass
         window.protocol("WM_DELETE_WINDOW", self._close_settings)
+
+        self._populate_settings_window(window)
+
+    def _populate_settings_window(self, window):
+        window.title(self._t("settings_title"))
+        for child in window.winfo_children():
+            child.destroy()
 
         style = ttk.Style(window)
         style.configure("TNotebook", background="#111813", borderwidth=0)
@@ -231,35 +342,31 @@ class CheatHelper:
         settings_tab = tk.Frame(notebook, bg="#111813")
         cheats_tab = tk.Frame(notebook, bg="#111813")
         about_tab = tk.Frame(notebook, bg="#111813")
-        notebook.add(settings_tab, text="Настройки")
-        notebook.add(cheats_tab, text="Читы")
-        notebook.add(about_tab, text="О авторе")
+        notebook.add(settings_tab, text=self._t("tab_settings"))
+        notebook.add(cheats_tab, text=self._t("tab_cheats"))
+        notebook.add(about_tab, text=self._t("tab_about"))
 
         self._build_settings_tab(settings_tab)
         self._build_cheats_tab(cheats_tab)
         about_card = tk.Frame(about_tab, bg="#111813")
         about_card.pack(expand=True, padx=36, pady=28)
-        tk.Label(about_card, text="Привет! Меня зовут Андрей.",
+        tk.Label(about_card, text=self._t("about_heading"),
                  bg="#111813", fg="#8bea70", font=("Segoe UI", 16, "bold")).pack(pady=(0, 14))
         tk.Label(
             about_card,
-            text=(
-                "В свободное время я создаю удобные приложения, которые делают повседневные задачи проще.\n\n"
-                "Буду рад вашей поддержке! Подписывайтесь на мой GitHub, а если приложение вам понравилось — "
-                "можете поддержать меня звёздами в Telegram. Спасибо!"
-            ),
+            text=self._t("about_text"),
             bg="#111813", fg="#c8d6ca", font=("Segoe UI", 11),
             justify="center", wraplength=520,
         ).pack(pady=(0, 22))
         links = tk.Frame(about_card, bg="#111813")
         links.pack()
         tk.Button(
-            links, text="Мой GitHub", command=lambda: webbrowser.open("https://github.com/Latyshevad"),
+            links, text=self._t("github_button"), command=lambda: webbrowser.open("https://github.com/Latyshevad"),
             bg="#1d2c20", fg="#dbf2d4", activebackground="#365a3b", activeforeground="white",
             relief="flat", font=("Segoe UI", 10, "bold"), padx=18, pady=9, cursor="hand2",
         ).pack(side="left", padx=6)
         tk.Button(
-            links, text="Поддержать звёздами", command=lambda: webbrowser.open("https://t.me/Dreas_dev"),
+            links, text=self._t("telegram_button"), command=lambda: webbrowser.open("https://t.me/Dreas_dev"),
             bg="#1d2c20", fg="#dbf2d4", activebackground="#365a3b", activeforeground="white",
             relief="flat", font=("Segoe UI", 10, "bold"), padx=18, pady=9, cursor="hand2",
         ).pack(side="left", padx=6)
@@ -273,10 +380,10 @@ class CheatHelper:
         form = tk.Frame(parent, bg="#111813")
         form.pack(fill="both", expand=True, padx=24, pady=20)
         fields = [
-            ("Заголовок окна GTA V", "game_window_title"),
-            ("Ширина панели (доля от окна, 0.05–1)", "window_width_ratio"),
-            ("Высота панели (доля от окна, 0.05–1)", "window_height_ratio"),
-            ("Непрозрачность (0.1–1)", "opacity"),
+            (self._t("label_game_title"), "game_window_title"),
+            (self._t("label_width"), "window_width_ratio"),
+            (self._t("label_height"), "window_height_ratio"),
+            (self._t("label_opacity"), "opacity"),
         ]
         self.settings_vars = {}
         for row, (label, key) in enumerate(fields):
@@ -286,15 +393,24 @@ class CheatHelper:
             variable = tk.StringVar(value=str(self.config[key]))
             self.settings_vars[key] = variable
             ttk.Entry(form, textvariable=variable, width=36).grid(row=row, column=1, sticky="ew", pady=10)
+        language_row = len(fields)
+        tk.Label(form, text=self._t("label_language"), bg="#111813", fg="#c8d6ca", font=("Segoe UI", 10)).grid(
+            row=language_row, column=0, sticky="w", padx=(0, 16), pady=10
+        )
+        language_var = tk.StringVar(value="English" if self.config["language"] == "en" else "Русский")
+        self.settings_vars["language"] = language_var
+        ttk.Combobox(form, textvariable=language_var, values=tuple(LANGUAGE_OPTIONS), state="readonly", width=33).grid(
+            row=language_row, column=1, sticky="ew", pady=10
+        )
         form.grid_columnconfigure(1, weight=1)
-        ttk.Button(form, text="Сохранить", command=self._save_settings).grid(
-            row=len(fields), column=1, sticky="e", pady=(24, 0)
+        ttk.Button(form, text=self._t("save"), command=self._save_settings).grid(
+            row=language_row + 1, column=1, sticky="e", pady=(24, 0)
         )
 
     def _save_settings(self):
         values = {key: variable.get().strip() for key, variable in self.settings_vars.items()}
         if not values["game_window_title"]:
-            messagebox.showerror("Ошибка", "Укажите заголовок окна GTA V.", parent=self.settings_window)
+            messagebox.showerror(self._t("error_title"), self._t("empty_game_title"), parent=self.settings_window)
             return
         try:
             width = float(values["window_width_ratio"])
@@ -303,20 +419,22 @@ class CheatHelper:
             if not (0.05 <= width <= 1 and 0.05 <= height <= 1 and 0.1 <= opacity <= 1):
                 raise ValueError
         except ValueError:
-            messagebox.showerror("Ошибка", "Размеры должны быть от 0.05 до 1, непрозрачность — от 0.1 до 1.", parent=self.settings_window)
+            messagebox.showerror(self._t("error_title"), self._t("invalid_settings"), parent=self.settings_window)
             return
         new_config = {
             "game_window_title": values["game_window_title"],
             "window_width_ratio": width,
             "window_height_ratio": height,
             "opacity": opacity,
+            "language": LANGUAGE_OPTIONS.get(values["language"], "ru"),
         }
         try:
             CONFIG_PATH.write_text(json.dumps(new_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             self.config = new_config
             self.root.attributes("-alpha", opacity)
+            self._apply_language()
         except OSError as error:
-            messagebox.showerror("Ошибка сохранения", str(error), parent=self.settings_window)
+            messagebox.showerror(self._t("save_error_title"), str(error), parent=self.settings_window)
 
     def _build_cheats_tab(self, parent):
         area = tk.Frame(parent, bg="#111813")
@@ -324,7 +442,8 @@ class CheatHelper:
         columns = ("name", "text cheat", "phonenumber")
         tree = ttk.Treeview(area, columns=columns, show="headings", selectmode="browse")
         self.cheats_tree = tree
-        for column, title, width in zip(columns, HEADERS, (230, 160, 170)):
+        headings = (self._t("cheat_name"), self._t("cheat_text"), self._t("phone_number"))
+        for column, title, width in zip(columns, headings, (230, 160, 170)):
             tree.heading(column, text=title)
             tree.column(column, width=width, minwidth=100, stretch=True)
         scroll = ttk.Scrollbar(area, orient="vertical", command=tree.yview)
@@ -332,14 +451,20 @@ class CheatHelper:
         tree.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
         for row in self.cheat_rows:
-            tree.insert("", "end", values=row)
+            tree.insert("", "end", values=self._localized_cheat_row(row))
         tree.bind("<Double-1>", self._edit_cheat_cell)
 
         buttons = tk.Frame(parent, bg="#111813")
         buttons.pack(fill="x", padx=12, pady=(0, 12))
-        ttk.Button(buttons, text="Добавить", command=self._add_cheat_row).pack(side="left")
-        ttk.Button(buttons, text="Удалить", command=self._delete_cheat_row).pack(side="left", padx=8)
-        ttk.Button(buttons, text="Сохранить", command=self._save_cheats).pack(side="right")
+        ttk.Button(buttons, text=self._t("add"), command=self._add_cheat_row).pack(side="left")
+        ttk.Button(buttons, text=self._t("delete"), command=self._delete_cheat_row).pack(side="left", padx=8)
+        ttk.Button(buttons, text=self._t("save"), command=self._save_cheats).pack(side="right")
+
+    def _localized_cheat_row(self, row):
+        name, code, phone = row
+        if self.config["language"] == "en":
+            name = CHEAT_NAMES_EN.get(name, name)
+        return name, code, phone
 
     def _edit_cheat_cell(self, event):
         tree = self.cheats_tree
@@ -378,15 +503,19 @@ class CheatHelper:
             self.cheats_tree.delete(row_id)
 
     def _save_cheats(self):
-        rows = [tuple(str(value).strip() for value in self.cheats_tree.item(row_id, "values"))
-                for row_id in self.cheats_tree.get_children()]
+        rows = []
+        for row_id in self.cheats_tree.get_children():
+            row = tuple(str(value).strip() for value in self.cheats_tree.item(row_id, "values"))
+            if self.config["language"] == "en":
+                row = (CHEAT_NAMES_RU.get(row[0], row[0]), row[1], row[2])
+            rows.append(row)
         try:
             with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as file:
                 writer = csv.writer(file)
                 writer.writerow(HEADERS)
                 writer.writerows(rows)
         except OSError as error:
-            messagebox.showerror("Ошибка сохранения", str(error), parent=self.settings_window)
+            messagebox.showerror(self._t("save_error_title"), str(error), parent=self.settings_window)
             return
         self.cheat_rows = rows
         self.cheats = [(name, code) for name, code, _phone in rows if code]
