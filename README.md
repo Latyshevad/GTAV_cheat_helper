@@ -2,6 +2,8 @@
 
 A small Windows application that makes it easier to enter text cheats in Grand Theft Auto V single-player. It displays a cheat panel over the game and types the selected code one character at a time. It never presses Enter, so you stay in control of applying the cheat.
 
+[Download the latest Windows release](https://github.com/Latyshevad/GTAV_cheat_helper/releases/latest).
+
 ## Requirements
 
 - Windows 10 or later.
@@ -17,9 +19,9 @@ py -m pip install -r requirements.txt
 py app.py
 ```
 
-The app will minimize to the system tray and wait for GTA V. Right-click its tray icon to open Settings or exit the app.
+The app will minimize to the system tray and wait for GTA V. Right-click its tray icon to open Settings or exit the app. The standalone release `.exe` does not require Python. On first launch, it creates editable `config.json` and `cheats.csv` files next to itself if they are not already there.
 
-Keep `icon.png` and `icon.ico` next to `app.py` (or next to the `.exe` in a packaged build). The PNG is used for the tray icon; the ICO is used for the settings window and can be supplied as the Windows executable icon when building the `.exe`.
+When running from source, keep `icon.png` and `icon.ico` next to `app.py`. They are embedded in the packaged executable.
 
 ## Usage
 
@@ -68,6 +70,16 @@ The `config.json` file looks like this:
 - `language` — interface language: `ru` (Russian, the default) or `en` (English).
 
 If the config file is missing, the app creates it with default values. Invalid individual settings are replaced with their defaults when loaded.
+
+## Build a Windows release
+
+On a Windows machine with Python and the `py` launcher installed, run:
+
+```powershell
+.\build-release.ps1
+```
+
+The script installs build dependencies in `.venv-build`, then creates a standalone `GTA V Cheat Helper.exe` and a portable ZIP archive in `release`. The ZIP includes the executable, editable `config.json` and `cheats.csv`, icons, the README, and the license. The standalone executable can be downloaded separately; use the ZIP if you want to edit the data files before launching.
 
 ## License
 

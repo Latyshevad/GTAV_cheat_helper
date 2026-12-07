@@ -2,6 +2,7 @@ import csv
 import ctypes
 import json
 import queue
+import shutil
 import sys
 import threading
 import time
@@ -16,6 +17,7 @@ from PIL import Image
 from pynput import keyboard
 
 APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR))
 CONFIG_PATH = APP_DIR / "config.json"
 CSV_PATH = APP_DIR / "cheats.csv"
 DEFAULT_CONFIG = {
@@ -131,8 +133,12 @@ if user32 is not None:
 
 def load_config():
     if not CONFIG_PATH.exists():
-        CONFIG_PATH.write_text(json.dumps(DEFAULT_CONFIG, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        return DEFAULT_CONFIG.copy()
+        packaged_config = RESOURCE_DIR / "config.json"
+        if packaged_config != CONFIG_PATH and packaged_config.is_file():
+            shutil.copyfile(packaged_config, CONFIG_PATH)
+        else:
+            CONFIG_PATH.write_text(json.dumps(DEFAULT_CONFIG, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            return DEFAULT_CONFIG.copy()
     try:
         raw = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         if not isinstance(raw, dict):
@@ -158,9 +164,13 @@ def load_config():
 
 def load_cheat_rows():
     if not CSV_PATH.exists():
-        with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as f:
-            csv.writer(f).writerow(HEADERS)
-        return []
+        packaged_csv = RESOURCE_DIR / "cheats.csv"
+        if packaged_csv != CSV_PATH and packaged_csv.is_file():
+            shutil.copyfile(packaged_csv, CSV_PATH)
+        else:
+            with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as f:
+                csv.writer(f).writerow(HEADERS)
+            return []
     items = []
     try:
         with CSV_PATH.open("r", encoding="utf-8-sig", newline="") as f:
@@ -321,7 +331,7 @@ class CheatHelper:
         window.minsize(620, 420)
         window.configure(bg="#111813")
         try:
-            window.iconbitmap(str(APP_DIR / "icon.ico"))
+            window.iconbitmap(str(RESOURCE_DIR / "icon.ico"))
         except tk.TclError:
             pass
         window.protocol("WM_DELETE_WINDOW", self._close_settings)
@@ -543,7 +553,7 @@ class CheatHelper:
         self.overlay_hwnd = hwnd
 
     def _make_icon(self):
-        image = Image.open(APP_DIR / "icon.png").convert("RGBA")
+        image = Image.open(RESOURCE_DIR / "icon.png").convert("RGBA")
         image.load()
         return image
 

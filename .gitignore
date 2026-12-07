@@ -1,1 +1,5 @@
 .chatgpt/
+.venv-build/
+build/
+release/
+__pycache__/
