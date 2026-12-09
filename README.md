@@ -2,6 +2,8 @@
 
 A small Windows application that makes it easier to enter text cheats in Grand Theft Auto V single-player. It displays a cheat panel over the game and types the selected code one character at a time. It never presses Enter, so you stay in control of applying the cheat.
 
+![GTA V Cheat Helper in-game screenshot](Screenshot_1.png)
+
 [Download the latest Windows release](https://github.com/Latyshevad/GTAV_cheat_helper/releases/latest).
 
 ## Requirements
